@@ -1,5 +1,6 @@
 from pathlib import Path
 from app.parser import parse_all
+from app.database import create_table, insert_transactions
 
 
 def main():
@@ -16,17 +17,16 @@ def main():
         print("[INFO] No transactions to display")
         return
 
-    print(f"\n{'='*60}")
-    print(f"Total transactions: {len(df)}")
-    print(f"Date range: {df['transaction_date'].min()} to {df['transaction_date'].max()}")
-    print(f"Checking:    {len(df[df['source'] == 'checking'])}")
-    print(f"Credit card: {len(df[df['source'] == 'credit_card'])}")
-    print(f"{'='*60}")
+    print(f"\n[INFO] Total parsed: {len(df)} transactions")
+    print(f"[INFO] Date range: {df['transaction_date'].min()} to {df['transaction_date'].max()}")
 
-    print("\n-- Transactions per month --")
-    df["month"] = df["transaction_date"].apply(lambda d: d.strftime("%Y-%m"))
-    monthly = df.groupby(["month", "source"]).size().unstack(fill_value=0)
-    print(monthly.to_string())
+    dupes = df[df.duplicated(subset=["transaction_date", "description", "amount", "source"], keep=False)]
+    if not dupes.empty:
+        print(f"\n[INFO] Duplicate rows in parsed data:")
+        print(dupes.to_string(index=False))
+
+    create_table()
+    insert_transactions(df)
 
 
 if __name__ == "__main__":
