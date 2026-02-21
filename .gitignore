@@ -3,6 +3,8 @@ data/checking/*
 data/credit_card/*
 data/review/*
 
+.workbook
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
