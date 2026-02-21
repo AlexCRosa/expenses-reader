@@ -1,3 +1,7 @@
+# Expenses-Reader Project files
+data/checking/*
+data/credit_card/*
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
