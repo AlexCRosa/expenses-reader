@@ -65,19 +65,19 @@ def parse_all(data_dir: Path) -> pd.DataFrame:
 
     if checking_dir.exists():
         for f in sorted(checking_dir.glob("*.csv")):
-            print(f"[INFO] Parsing checking file: {f.name}")
+            print(f"[INFO] Parsing checking file: {f.name}", end=' ')
             df = parse_checking(f)
             if not df.empty:
                 frames.append(df)
-                print(f"[INFO] Found {len(df)} transactions")
+                print(f"> Found {len(df)} transactions\n")
 
     if credit_card_dir.exists():
         for f in sorted(credit_card_dir.glob("*.csv")):
-            print(f"[INFO] Parsing credit card file: {f.name}")
+            print(f"[INFO] Parsing credit card file: {f.name}", end=' ')
             df = parse_credit_card(f)
             if not df.empty:
                 frames.append(df)
-                print(f"[INFO] Found {len(df)} transactions")
+                print(f"> Found {len(df)} transactions\n")
 
     if not frames:
         print("[WARN] No transactions found in any file")
